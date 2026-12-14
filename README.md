@@ -36,6 +36,25 @@ The badge does not imply a public catalog listing.
 |-------|-------------|
 | [Events and delivery](docs/events-and-delivery.md) | Event attributes, duplicate suppression, and ebook sending |
 
+## Nix
+
+The flake packages the integration for NixOS. Add it to
+`services.home-assistant.customComponents`:
+
+```nix
+{
+  inputs.audiobookshelf.url = "github:pschmitt/homeassistant-audiobookshelf";
+
+  # in a NixOS module
+  services.home-assistant.customComponents = [
+    inputs.audiobookshelf.packages.${pkgs.stdenv.hostPlatform.system}.audiobookshelf
+  ];
+}
+```
+
+Or apply `inputs.audiobookshelf.overlays.default` and use
+`pkgs.home-assistant-custom-components.audiobookshelf`.
+
 ## License
 
 [GPL-3.0](LICENSE). Audiobookshelf logos belong to their respective owners and
